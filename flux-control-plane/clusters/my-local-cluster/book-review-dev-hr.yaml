@@ -14,7 +14,7 @@ spec:
         namespace: flux-system
       interval: 1m
       valuesFiles:
-        - ./kubernetes-manifests/book-review-chart/values-dev.yaml # <--- MUST BE INSIDE CHART SPEC
+        - ./kubernetes-manifests/book-review-chart/values-dev.yml # <--- MUST BE INSIDE CHART SPEC
   targetNamespace: book-review-dev
   install:
     createNamespace: true
