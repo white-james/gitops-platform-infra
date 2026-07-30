@@ -1,0 +1,10 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: book-review-repo
+  namespace: flux-system
+spec:
+  interval: 1m
+  url: https://github.com/jameswhite83/book-review-platform.git
+  ref:
+    branch: main
