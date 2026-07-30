@@ -14,7 +14,8 @@ spec:
         namespace: flux-system
       interval: 1m
       valuesFiles:
-        - ./kubernetes-manifests/book-review-chart/values-dev.yml # <--- MUST BE INSIDE CHART SPEC
+        - ./kubernetes-manifests/book-review-chart/values.yaml      # 1. Base Defaults
+        - ./kubernetes-manifests/book-review-chart/values-dev.yml   # 2. Environment Overrides
   targetNamespace: book-review-dev
   install:
     createNamespace: true
