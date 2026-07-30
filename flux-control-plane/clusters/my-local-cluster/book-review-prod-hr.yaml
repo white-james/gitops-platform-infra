@@ -1,0 +1,26 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: book-review-prod
+  namespace: book-review-prod
+spec:
+  interval: 5m
+  chart:
+    spec:
+      chart: ./kubernetes-manifests/book-review-chart
+      sourceRef:
+        kind: GitRepository
+        name: book-review-repo
+        namespace: flux-system
+      interval: 1m
+      valuesFiles:
+        - ./kubernetes-manifests/book-review-chart/values.yaml      # 1. Base Defaults
+        - ./kubernetes-manifests/book-review-chart/values-prod.yml   # 2. Environment Overrides
+  targetNamespace: book-review-prod
+  install:
+    createNamespace: true
+    remediation:
+      retries: 3
+  upgrade:
+    remediation:
+      retries: 3
