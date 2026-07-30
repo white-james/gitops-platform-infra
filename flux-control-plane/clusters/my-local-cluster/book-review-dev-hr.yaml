@@ -13,6 +13,8 @@ spec:
         name: book-review-repo
         namespace: flux-system
       interval: 1m
+      valuesFiles:
+        - ./kubernetes-manifests/book-review-chart/values-dev.yaml # <--- MUST BE INSIDE CHART SPEC
   targetNamespace: book-review-dev
   install:
     createNamespace: true
@@ -21,5 +23,3 @@ spec:
   upgrade:
     remediation:
       retries: 3
-  valuesFiles:
-    - ./kubernetes-manifests/book-review-chart/values-dev.yaml
