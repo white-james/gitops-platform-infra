@@ -52,9 +52,7 @@ The repo must be pushed to GitHub before Argo can sync it. For the current setup
    kubectl -n argocd get applications
    ```
 
-The root Application reads `argo-control-plane/apps`, which creates the `platform-apps` Application. That child syncs every Kubernetes manifest in `argo-control-plane/platform-apps`, including the ingress controller. Add the Prometheus manifests there later and push them to the tracked branch for Argo to reconcile them too.
-
-The GitHub repository is public, so it does not need to be registered with credentials in Argo CD. For a private fork, configure repository credentials in Argo CD before applying the root Application.
+The root Application reads `argo-control-plane/apps`, which creates the `platform-apps` Application. That child syncs every Kubernetes manifest in `argo-control-plane/platform-apps`, including the ingress controller. 
 
 ## Local bootstrap infrastructure
 
