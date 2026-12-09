@@ -7,7 +7,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/white-james/gitops-platform-infra
-    targetRevision: HEAD
+    targetRevision: feature/prometheus
     path: argo-control-plane/platform-apps
   destination:
     server: https://kubernetes.default.svc
